@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TradeX — Trading Terminal</title>
+  <script type="module" crossorigin src="assets/index-D1RczZYj.js"></script>
+  <link rel="stylesheet" crossorigin href="assets/index-KrI4s9a3.css">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js')
+          .then(reg => console.log('Service Worker registered, scope:', reg.scope))
+          .catch(err => console.error('Service Worker registration failed:', err));
+      });
+    }
+  </script>
+  <script src="websocket-interceptor.js?v=1" defer></script>
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>

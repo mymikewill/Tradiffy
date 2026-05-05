@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TradeX – Create Account</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:#080808; --bg2:#101010; --bg3:#181818; --bg4:#202020;
+      --border:#222222; --border2:#2e2e2e;
+      --orange:#FF6B00; --orange2:#FF8C35; --orange3:#FF9A3C;
+      --orange-dim:rgba(255,107,0,0.10); --orange-glow:rgba(255,107,0,0.22);
+      --green:#00C97A; --red:#FF3B5C;
+      --text:#F2F2F2; --text-dim:#999999; --text-muted:#555555;
+      --font:'Inter',sans-serif;
+      --input-bg:#141414; --input-border:#2a2a2a;
+      --card-bg:#0e0e0e;
+      --card-shadow:0 32px 80px rgba(0,0,0,0.7),0 0 0 1px rgba(255,107,0,0.07);
+    }
+    body.light {
+      --bg:#F0F2F5; --bg2:#FFFFFF; --bg3:#F4F5F7; --bg4:#E8E9EC;
+      --border:#E2E4E8; --border2:#D0D3DA;
+      --text:#111111; --text-dim:#555555; --text-muted:#999999;
+      --orange-dim:rgba(255,107,0,0.07);
+      --input-bg:#FAFAFA; --input-border:#D8DAE0;
+      --card-bg:#FFFFFF;
+      --card-shadow:0 24px 60px rgba(0,0,0,0.10),0 0 0 1px rgba(255,107,0,0.08);
+    }
+    body.light .page-bg { background: radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,107,0,0.06) 0%,transparent 60%),#F0F2F5; }
+    body.light nav { background:rgba(255,255,255,0.92); border-bottom:1px solid rgba(0,0,0,0.08); }
+    body.light .nav-links a { color:rgba(0,0,0,0.55); }
+    body.light .nav-links a:hover { color:#111; }
+    body.light .input-wrap input { background:var(--input-bg); border-color:var(--input-border); color:var(--text); }
+    body.light .input-wrap input::placeholder { color:#bbb; }
+    body.light .divider-line { background:var(--border); }
+    body.light .social-btn { background:#fff; border-color:var(--border2); color:var(--text); }
+    body.light .social-btn:hover { background:var(--bg3); border-color:#bbb; }
+    body.light .footer-note { color:var(--text-muted); }
+    body.light .btn-theme { background:rgba(0,0,0,0.05); border-color:rgba(0,0,0,0.12); color:rgba(0,0,0,0.65); }
+    body.light .btn-theme:hover { background:rgba(0,0,0,0.09); color:#111; }
+    body.light .strength-label { color:var(--text-dim); }
+
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(8,8,8,0.85);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,0.07);}
+    .nav-logo{font-size:20px;font-weight:900;letter-spacing:-0.5px;background:linear-gradient(135deg,#FF6B00,#FF9A3C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;cursor:pointer;}
+    .nav-links{display:flex;gap:28px;}
+    .nav-links a{font-size:13px;font-weight:500;color:rgba(255,255,255,0.50);transition:color 0.2s;}
+    .nav-links a:hover{color:#fff;}
+    .nav-right{display:flex;align-items:center;gap:10px;}
+    .btn-theme{background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.13);color:rgba(255,255,255,0.7);padding:7px 14px;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font);display:flex;align-items:center;gap:6px;transition:all 0.2s;}
+    .btn-theme:hover{background:rgba(255,255,255,0.13);color:#fff;}
+    .btn-home{background:transparent;border:1.5px solid rgba(255,255,255,0.18);color:rgba(255,255,255,0.75);padding:7px 14px;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font);display:inline-flex;align-items:center;gap:6px;transition:all 0.2s;text-decoration:none;}
+    .btn-home:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.35);color:#fff;}
+    body.light .btn-home{color:rgba(0,0,0,0.6);border-color:rgba(0,0,0,0.18);}
+    body.light .btn-home:hover{background:rgba(0,0,0,0.06);color:#111;}
+
+    .page-bg{flex:1;display:flex;align-items:center;justify-content:center;padding:80px 24px 40px;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,107,0,0.09) 0%,transparent 60%),var(--bg);position:relative;overflow:hidden;}
+    .page-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(80px);}
+    .page-orb1{width:600px;height:600px;top:-200px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,107,0,0.12) 0%,transparent 70%);animation:orbPulse 8s ease-in-out infinite;}
+    .page-orb2{width:300px;height:300px;bottom:-80px;right:10%;background:radial-gradient(circle,rgba(255,140,53,0.07) 0%,transparent 70%);animation:orbPulse 11s ease-in-out infinite reverse;}
+    @keyframes orbPulse{0%,100%{opacity:1;transform:translateX(-50%) scale(1)}50%{opacity:0.7;transform:translateX(-50%) scale(1.1)}}
+
+    .auth-card{position:relative;z-index:1;width:100%;max-width:460px;background:var(--card-bg);border:1px solid var(--border2);border-radius:24px;padding:36px 40px 32px;box-shadow:var(--card-shadow);animation:slideUp 0.5s ease both;}
+    @keyframes slideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+    .auth-heading{margin-bottom:24px;}
+    .auth-heading h1{font-size:24px;font-weight:800;letter-spacing:-0.5px;color:var(--text);margin-bottom:6px;}
+    .auth-heading p{font-size:13px;color:var(--text-dim);line-height:1.6;}
+
+    .live-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(0,201,122,0.08);border:1px solid rgba(0,201,122,0.18);border-radius:100px;padding:5px 12px;font-size:11px;font-weight:700;color:var(--green);margin-bottom:20px;}
+    .live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:pulseDot 1.5s ease infinite;}
+    @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:0.35}}
+
+    .social-row{display:flex;gap:10px;margin-bottom:20px;}
+    .social-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--bg3);border:1.5px solid var(--border2);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all 0.2s;}
+    .social-btn:hover{background:var(--bg4);border-color:#444;transform:translateY(-1px);}
+    .social-btn svg{width:18px;height:18px;flex-shrink:0;}
+
+    .divider{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+    .divider-line{flex:1;height:1px;background:var(--border2);}
+    .divider-text{font-size:12px;color:var(--text-muted);font-weight:500;white-space:nowrap;}
+
+    .form-group{margin-bottom:16px;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .form-label{display:block;font-size:12px;font-weight:600;color:var(--text-dim);margin-bottom:7px;letter-spacing:0.2px;}
+    .input-wrap{position:relative;}
+    .input-wrap input{width:100%;padding:11px 14px;background:var(--input-bg);border:1.5px solid var(--input-border);border-radius:10px;font-size:14px;font-weight:500;color:var(--text);font-family:var(--font);outline:none;transition:border-color 0.2s,box-shadow 0.2s;-webkit-text-fill-color:var(--text);}
+    .input-wrap input::placeholder{color:var(--text-muted);}
+    .input-wrap input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,107,0,0.12);}
+    /* ── Autofill override — kills the browser's white/yellow background ── */
+    .input-wrap input:-webkit-autofill,
+    .input-wrap input:-webkit-autofill:hover,
+    .input-wrap input:-webkit-autofill:focus,
+    .input-wrap input:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 9999px var(--input-bg) inset !important;
+      box-shadow: 0 0 0 9999px var(--input-bg) inset !important;
+      -webkit-text-fill-color: var(--text) !important;
+      caret-color: var(--text);
+      border-color: var(--input-border) !important;
+      transition: background-color 99999s ease-in-out 0s;
+    }
+    body.light .input-wrap input:-webkit-autofill,
+    body.light .input-wrap input:-webkit-autofill:hover,
+    body.light .input-wrap input:-webkit-autofill:focus,
+    body.light .input-wrap input:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 9999px var(--input-bg) inset !important;
+      box-shadow: 0 0 0 9999px var(--input-bg) inset !important;
+      -webkit-text-fill-color: var(--text) !important;
+    }
+    .input-wrap input.has-icon{padding-right:42px;}
+    .input-icon{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--text-muted);cursor:pointer;font-size:16px;user-select:none;transition:color 0.2s;}
+    .input-icon:hover{color:var(--orange);}
+    .input-prefix{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:14px;pointer-events:none;}
+    .input-wrap input.has-prefix{padding-left:32px;}
+
+    .strength-bar{display:flex;gap:4px;margin-top:8px;}
+    .strength-seg{flex:1;height:3px;border-radius:4px;background:var(--border2);transition:background 0.3s;}
+    .strength-seg.filled-weak{background:var(--red);}
+    .strength-seg.filled-fair{background:#FFAA00;}
+    .strength-seg.filled-strong{background:var(--green);}
+    .strength-label{font-size:11px;color:var(--text-muted);margin-top:5px;}
+
+    .check-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:18px;}
+    .check-row input[type="checkbox"]{width:16px;height:16px;flex-shrink:0;margin-top:1px;accent-color:var(--orange);cursor:pointer;}
+    .check-row label{font-size:13px;color:var(--text-dim);line-height:1.5;cursor:pointer;}
+    .check-row label a{color:var(--orange);font-weight:600;text-decoration:none;}
+    .check-row label a:hover{text-decoration:underline;}
+
+    .btn-submit{width:100%;padding:13px;background:linear-gradient(135deg,#FF6B00,#FF8C35);border:none;border-radius:11px;font-size:15px;font-weight:800;color:#fff;cursor:pointer;font-family:var(--font);box-shadow:0 6px 22px rgba(255,107,0,0.38);transition:all 0.2s;margin-bottom:18px;position:relative;overflow:hidden;}
+    .btn-submit::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.12),transparent);opacity:0;transition:opacity 0.2s;}
+    .btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,107,0,0.50);}
+    .btn-submit:hover::after{opacity:1;}
+    .btn-submit:active{transform:none;}
+
+    .footer-note{text-align:center;font-size:13px;color:var(--text-muted);line-height:1.6;}
+    .footer-note a{color:var(--orange);font-weight:700;cursor:pointer;text-decoration:none;}
+    .footer-note a:hover{text-decoration:underline;}
+
+    /* ── POPUP NOTIFICATION ── */
+    #popup{
+      position:fixed;top:76px;left:50%;
+      transform:translateX(-50%) translateY(-160%);
+      z-index:9999;
+      min-width:320px;max-width:420px;width:calc(100% - 40px);
+      background:var(--card-bg);
+      border-radius:16px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.6),0 0 0 1px rgba(255,255,255,0.06);
+      overflow:hidden;
+      pointer-events:none;
+      transition:transform 0.45s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    #popup.show{transform:translateX(-50%) translateY(0);pointer-events:all;}
+    .popup-inner{display:flex;align-items:flex-start;gap:14px;padding:18px 20px 20px;}
+    .popup-icon-wrap{
+      width:40px;height:40px;border-radius:50%;flex-shrink:0;
+      display:flex;align-items:center;justify-content:center;
+      font-size:18px;margin-top:1px;
+    }
+    .popup-success .popup-icon-wrap{background:rgba(0,201,122,0.15);color:#00C97A;}
+    .popup-error   .popup-icon-wrap{background:rgba(255,59,92,0.15);color:#FF3B5C;}
+    .popup-info    .popup-icon-wrap{background:rgba(255,107,0,0.15);color:var(--orange);}
+    .popup-body{flex:1;min-width:0;}
+    .popup-title{font-size:14px;font-weight:800;margin-bottom:3px;}
+    .popup-success .popup-title{color:#00C97A;}
+    .popup-error   .popup-title{color:#FF3B5C;}
+    .popup-info    .popup-title{color:var(--orange);}
+    .popup-msg{font-size:13px;color:var(--text-dim);line-height:1.5;}
+    .popup-close-btn{
+      background:none;border:none;color:var(--text-muted);
+      font-size:20px;line-height:1;cursor:pointer;padding:2px 4px;
+      flex-shrink:0;margin-top:-2px;transition:color 0.2s;
+    }
+    .popup-close-btn:hover{color:var(--text);}
+    .popup-bar-wrap{height:3px;background:rgba(255,255,255,0.06);}
+    .popup-bar{height:100%;width:100%;transform-origin:left;animation:none;}
+    .popup-success .popup-bar{background:#00C97A;}
+    .popup-error   .popup-bar{background:#FF3B5C;}
+    .popup-info    .popup-bar{background:var(--orange);}
+    @keyframes shrinkBar{from{transform:scaleX(1);}to{transform:scaleX(0);}}
+
+    @media(max-width:520px){
+      .auth-card{padding:28px 22px 24px;border-radius:18px;}
+      nav{padding:0 20px;}
+      .nav-links{display:none;}
+      .form-row{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo" onclick="location.href='index.html'">TradeX</div>
+    <div class="nav-links">
+      <a href="index.html#modes">Modes</a>
+      <a href="index.html#leaderboard">Leaderboard</a>
+      <a href="index.html#markets">Markets</a>
+    </div>
+    <div class="nav-right">
+      <button class="btn-theme" id="theme-btn" onclick="toggleTheme()">
+        <span class="theme-icon">🌙</span><span id="theme-label">Dark</span>
+      </button>
+      <a href="index.html" class="btn-home">← Home</a>
+    </div>
+  </nav>
+
+  <div class="page-bg">
+    <div class="page-orb page-orb1"></div>
+    <div class="page-orb page-orb2"></div>
+
+    <div class="auth-card">
+      <div class="live-badge"><span class="live-dot"></span> Join 5,200+ active traders</div>
+
+      <div class="auth-heading">
+        <h1>Start trading today 🚀</h1>
+        <p>Create your free TradeX account and go live in minutes.</p>
+      </div>
+
+      <div class="social-row">
+        <button class="social-btn" onclick="socialLogin('Google')">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          Google
+        </button>
+        <button class="social-btn" onclick="socialLogin('Apple')">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+          </svg>
+          Apple
+        </button>
+      </div>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-text">or register with email</span>
+        <div class="divider-line"></div>
+      </div>
+
+      <form onsubmit="submitRegister(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First name</label>
+            <div class="input-wrap">
+              <input type="text" id="reg-first" placeholder="John" required autocomplete="given-name"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last name</label>
+            <div class="input-wrap">
+              <input type="text" id="reg-last" placeholder="Doe" required autocomplete="family-name"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email address</label>
+          <div class="input-wrap">
+            <span class="input-prefix">✉</span>
+            <input type="email" id="reg-email" class="has-prefix" placeholder="you@example.com" required autocomplete="email"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="reg-pass" class="has-icon" placeholder="Min. 8 characters" required oninput="checkStrength(this.value)" autocomplete="new-password"/>
+            <span class="input-icon" onclick="togglePass('reg-pass',this)">👁</span>
+          </div>
+          <div class="strength-bar">
+            <div class="strength-seg" id="seg1"></div>
+            <div class="strength-seg" id="seg2"></div>
+            <div class="strength-seg" id="seg3"></div>
+            <div class="strength-seg" id="seg4"></div>
+          </div>
+          <div class="strength-label" id="strength-label"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Confirm password</label>
+          <div class="input-wrap">
+            <input type="password" id="reg-pass2" class="has-icon" placeholder="Repeat password" required autocomplete="new-password"/>
+            <span class="input-icon" onclick="togglePass('reg-pass2',this)">👁</span>
+          </div>
+        </div>
+
+        <div class="check-row">
+          <input type="checkbox" id="agree-terms" required/>
+          <label for="agree-terms">
+            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-submit">Create Free Account →</button>
+      </form>
+
+      <div class="footer-note">
+        Already have an account? <a href="login.html">Sign in →</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="popup">
+    <div class="popup-inner">
+      <div class="popup-icon-wrap" id="popup-icon">✓</div>
+      <div class="popup-body">
+        <div class="popup-title" id="popup-title">Success</div>
+        <div class="popup-msg"   id="popup-msg"></div>
+      </div>
+      <button class="popup-close-btn" onclick="closePopup()">×</button>
+    </div>
+    <div class="popup-bar-wrap"><div class="popup-bar" id="popup-bar"></div></div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="shared/firebase.js"></script>
+  <script src="shared/local-auth.js"></script>
+  <script src="shared/config.js"></script>
+
+  <script>
+  /* ── Firebase init (gracefully tolerates offline / SDK failure) ── */
+  let auth = null, db = null;
+  try {
+    if (typeof firebase !== 'undefined' && typeof FIREBASE_CONFIG !== 'undefined') {
+      firebase.initializeApp(FIREBASE_CONFIG);
+      auth = firebase.auth();
+      db   = firebase.firestore();
+    } else {
+      console.warn('Firebase unavailable — offline-only mode.');
+    }
+  } catch (e) {
+    console.warn('Firebase init failed — offline-only mode:', e.message);
+    auth = null; db = null;
+  }
+
+  /* ── Apply admin-controlled branding (name + logo) ── */
+  if (window.AppConfig) AppConfig.apply();
+
+  /* ── New user profile stored in Firestore ── */
+  async function createUserProfile(user, firstName, lastName) {
+    await db.collection('users').doc(user.uid).set({
+      uid:          user.uid,
+      email:        user.email,
+      displayName:  firstName + ' ' + lastName,
+      firstName,
+      lastName,
+      createdAt:    firebase.firestore.FieldValue.serverTimestamp(),
+      balance:      0,          // starts at $0
+      totalPnl:     0,
+      tradeCount:   0,
+      equityPoints: [],         // empty → flat curve in terminal
+      positions:    [],
+      plan:         'free'
+    });
+  }
+
+  /* ── Theme ── */
+  function toggleTheme() {
+    const isLight = document.body.classList.toggle('light');
+    const btn = document.getElementById('theme-btn');
+    btn.querySelector('.theme-icon').textContent = isLight ? '☀️' : '🌙';
+    document.getElementById('theme-label').textContent = isLight ? 'Light' : 'Dark';
+    localStorage.setItem('tradex-auth-theme', isLight ? 'light' : 'dark');
+  }
+  (function(){ if(localStorage.getItem('tradex-auth-theme')==='light') toggleTheme(); })();
+
+  /* ── Password visibility ── */
+  function togglePass(id, el) {
+    const inp = document.getElementById(id);
+    inp.type = inp.type==='password' ? 'text' : 'password';
+    el.textContent = inp.type==='text' ? '🔒' : '👁';
+  }
+
+  /* ── Password strength meter ── */
+  function checkStrength(val) {
+    let score = 0;
+    if(val.length>=8) score++;
+    if(/[A-Z]/.test(val)) score++;
+    if(/[0-9]/.test(val)) score++;
+    if(/[^A-Za-z0-9]/.test(val)) score++;
+    const fills  = ['filled-weak','filled-fair','filled-strong'];
+    const labels = ['','Weak','Fair','Strong','Very strong'];
+    const fillCls = score<=1 ? fills[0] : score<=2 ? fills[1] : fills[2];
+    ['seg1','seg2','seg3','seg4'].forEach((id,i)=>{
+      document.getElementById(id).className = 'strength-seg'+(i<score?' '+fillCls:'');
+    });
+    const lbl = document.getElementById('strength-label');
+    lbl.textContent = val.length ? labels[score] : '';
+    lbl.style.color = score<=1?'var(--red)':score<=2?'#FFAA00':'var(--green)';
+  }
+
+  /* ── Email/Password register ── */
+  // Helper: run a promise with a max timeout; resolves or rejects
+  function withTimeout(promise, ms) {
+    return Promise.race([
+      promise,
+      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))
+    ]);
+  }
+
+  async function submitRegister(e) {
+    e.preventDefault();
+    const firstName = document.getElementById('reg-first').value.trim();
+    const lastName  = document.getElementById('reg-last').value.trim();
+    const email     = document.getElementById('reg-email').value.trim();
+    const pass      = document.getElementById('reg-pass').value;
+    const pass2     = document.getElementById('reg-pass2').value;
+
+    if (!firstName) { showToast('⚠️ Please enter your first name'); return; }
+    if (pass !== pass2)  { showToast('⚠️ Passwords do not match'); return; }
+    if (pass.length < 8) { showToast('⚠️ Password must be at least 8 characters'); return; }
+
+    const btn = e.target.querySelector('.btn-submit');
+    const originalLabel = btn.textContent;
+    btn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:14px;height:14px;border:2px solid rgba(255,255,255,0.35);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;flex-shrink:0"></span> Creating account…</span>';
+    btn.disabled = true;
+
+    // Safety timeout — always resets button if anything hangs
+    const safetyTimer = setTimeout(() => {
+      btn.textContent = originalLabel;
+      btn.style.background = '';
+      btn.disabled = false;
+      showToast('⚠️ Request timed out. Please check your connection and try again.');
+    }, 15000);
+
+    // Helper: register locally and go straight to dashboard
+    async function doLocalRegister(reason) {
+      const u = await txLocalAuth.register({ firstName, lastName, email, password: pass });
+      txLocalAuth.setSession(u, true);
+      clearTimeout(safetyTimer);
+      btn.innerHTML = '✓ Account created — entering dashboard…';
+      btn.style.background = 'linear-gradient(135deg,#00C97A,#00A864)';
+      btn.style.boxShadow  = '0 4px 14px rgba(0,201,122,0.35)';
+      btn.disabled = true;
+      showToast('🎉 Offline account created' + (reason ? ' (' + reason + ')' : '') + '. Logging you in…', 'success');
+      setTimeout(() => { location.href = 'apps/terminal/dist/index.html'; }, 1200);
+    }
+
+    // If Firebase didn't load at all → go straight to local register
+    if (!auth) {
+      try {
+        await doLocalRegister('offline mode');
+      } catch (lerr) {
+        clearTimeout(safetyTimer);
+        btn.textContent = originalLabel;
+        btn.style.background = '';
+        btn.disabled = false;
+        showToast('⚠️ ' + lerr.message, 'error');
+      }
+      return;
+    }
+
+    // Read admin-controlled settings
+    const cfg = await AppConfig.load();
+    const requireVerification = cfg.requireEmailVerification !== false; // default true
+
+    try {
+      // 1. Create Firebase Auth account
+      const cred = await auth.createUserWithEmailAndPassword(email, pass);
+      await cred.user.updateProfile({ displayName: firstName + ' ' + lastName });
+
+      // 2. Save profile to Firestore — max 5s, non-blocking
+      try {
+        await withTimeout(createUserProfile(cred.user, firstName, lastName), 5000);
+      } catch(fsErr) {
+        console.warn('Firestore profile save skipped:', fsErr.message);
+      }
+
+      // 3. Mirror the account locally so they can also log in offline
+      try { await txLocalAuth.register({ firstName, lastName, email, password: pass }); } catch (e) {}
+
+      if (requireVerification) {
+        // Send verification email and sign out until they click the link
+        let emailSent = false;
+        try { await cred.user.sendEmailVerification(); emailSent = true; }
+        catch (verErr) {
+          console.error('Verification email error:', verErr.code, verErr.message);
+          showToast('⚠️ Account created but verification email failed (' + (verErr.code || verErr.message) + ').');
+        }
+        await auth.signOut();
+        clearTimeout(safetyTimer);
+
+        btn.innerHTML = '✉ Check your inbox!';
+        btn.style.background = 'linear-gradient(135deg,#00C97A,#00A864)';
+        btn.style.boxShadow  = '0 4px 14px rgba(0,201,122,0.35)';
+        btn.disabled = true;
+        if (emailSent) {
+          showToast('🎉 Account created! Verification email sent to ' + email + '. Check your inbox (and spam folder) and click the link before signing in.', 'success');
+        }
+        setTimeout(() => { location.href = 'login.html?msg=verify'; }, 5500);
+      } else {
+        // Verification not required — go straight to dashboard
+        clearTimeout(safetyTimer);
+        btn.innerHTML = '✓ Account created — entering dashboard…';
+        btn.style.background = 'linear-gradient(135deg,#00C97A,#00A864)';
+        btn.style.boxShadow  = '0 4px 14px rgba(0,201,122,0.35)';
+        btn.disabled = true;
+        showToast('🎉 Account created! Welcome, ' + firstName + '.', 'success');
+        setTimeout(() => { location.href = 'apps/terminal/dist/index.html'; }, 1200);
+      }
+
+    } catch(err) {
+      // Network error → fall back to local register
+      if (txLocalAuth.isNetworkError(err)) {
+        try {
+          await doLocalRegister('offline mode');
+          return;
+        } catch (lerr) {
+          // fall through to error toast below
+          err = lerr;
+        }
+      }
+
+      clearTimeout(safetyTimer);
+      btn.textContent = originalLabel;
+      btn.style.background = '';
+      btn.disabled = false;
+
+      const ERRORS = {
+        'auth/email-already-in-use':    '⚠️ An account with this email already exists. Try signing in instead.',
+        'auth/invalid-email':           '⚠️ That email address doesn\'t look valid.',
+        'auth/weak-password':           '⚠️ Password too weak — add numbers and symbols.',
+        'auth/network-request-failed':  '⚠️ Network error. Check your connection and try again.',
+        'auth/too-many-requests':       '⚠️ Too many attempts. Please wait a moment.',
+        'auth/operation-not-allowed':   '⚠️ Email sign-up is not enabled. Contact support.',
+      };
+      const msg = ERRORS[err.code] || '⚠️ ' + (err.message || 'Something went wrong. Please try again.');
+      showToast(msg, 'error');
+    }
+  }
+
+  /* ── Google sign-in ── */
+  async function socialLogin(provider) {
+    if(provider !== 'Google') { showToast('⚠️ Apple login requires additional setup in Firebase.'); return; }
+    if(!auth) { showToast('⚠️ Google sign-in needs internet. Use the form above to create an offline account.'); return; }
+    try {
+      showToast('🔗 Opening Google sign-in…');
+      const result = await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+      const user   = result.user;
+      // Create profile if first time
+      const snap = await db.collection('users').doc(user.uid).get();
+      if(!snap.exists) {
+        const parts = (user.displayName||'').split(' ');
+        await createUserProfile(user, parts[0]||'', parts.slice(1).join(' ')||'');
+      }
+      showToast('✅ Signed in with Google!');
+      setTimeout(() => { location.href = 'apps/terminal/dist/index.html'; }, 1000);
+    } catch(err) {
+      showToast('⚠️ Google sign-in failed: ' + err.message);
+    }
+  }
+
+  /* ── Popup notifications ── */
+  let popupTimer;
+  function showToast(msg, type) {
+    if (!type) {
+      if (msg.startsWith('✅') || msg.startsWith('🎉'))      type = 'success';
+      else if (msg.startsWith('⚠️') || msg.startsWith('❌')) type = 'error';
+      else                                                    type = 'info';
+    }
+    const TYPES = {
+      success: { icon:'✓', title:'Success',   cls:'popup-success' },
+      error:   { icon:'✕', title:'Error',     cls:'popup-error'   },
+      info:    { icon:'ℹ', title:'Notice',    cls:'popup-info'    },
+    };
+    const cfg = TYPES[type];
+    const cleanMsg = msg.replace(/^[✅🎉⚠️❌🔗📧]+\s*/u, '');
+    const popup = document.getElementById('popup');
+    document.getElementById('popup-icon').textContent  = cfg.icon;
+    document.getElementById('popup-title').textContent = cfg.title;
+    document.getElementById('popup-msg').textContent   = cleanMsg;
+    popup.className = cfg.cls + ' show';
+    const bar = document.getElementById('popup-bar');
+    bar.style.animation = 'none';
+    bar.offsetWidth;
+    const dur = type === 'error' ? 5000 : 3500;
+    bar.style.animation = `shrinkBar ${dur}ms linear forwards`;
+    clearTimeout(popupTimer);
+    popupTimer = setTimeout(closePopup, dur);
+  }
+  function closePopup() {
+    document.getElementById('popup').classList.remove('show');
+    clearTimeout(popupTimer);
+  }
+  </script>
+</body>
+
+</html>
